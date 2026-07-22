@@ -1,0 +1,20 @@
+{
+  "name": "LoRaImageProtocol",
+  "version": "0.1.0",
+  "description": "Portable framing, CRC, fragmentation, and reassembly for ESP32 LoRa still images",
+  "keywords": [
+    "lora",
+    "esp32",
+    "camera",
+    "image",
+    "protocol"
+  ],
+  "license": "Apache-2.0",
+  "frameworks": "*",
+  "platforms": "*",
+  "headers": "LoRaImageProtocol.hpp",
+  "build": {
+    "includeDir": "src",
+    "srcDir": "src"
+  }
+}

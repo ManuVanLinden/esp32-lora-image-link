@@ -1,0 +1,80 @@
+name: Software bug
+description: Report a reproducible firmware, protocol, build, web, or host-tool defect
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. For wiring, power, camera, or RF problems, use the hardware form.
+        Never include Wi-Fi passwords, sensitive images, radio keys, or exact private deployment locations.
+
+  - type: input
+    id: revision
+    attributes:
+      label: Version or Git revision
+      placeholder: Commit SHA, tag, or branch and date
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Sender firmware
+        - Receiver firmware
+        - Image protocol
+        - Receiver web interface
+        - Host tools
+        - Native tests or build
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed behavior
+      description: Explain what happened and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Build environment ...
+        2. Configure ...
+        3. Run ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Relevant configuration
+      description: Include image and radio parameters but redact secrets.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Complete logs
+      description: Include both endpoints when the issue involves a transfer.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I reproduced this from an unmodified checkout or described my changes.
+          required: true
+        - label: I removed credentials, sensitive images, and private location data.
+          required: true
+        - label: This is not a security vulnerability requiring private reporting.
+          required: true

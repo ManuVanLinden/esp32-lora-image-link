@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose a focused improvement to the project
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the user need rather than only the proposed implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Resource and compatibility impact
+      description: Consider flash, RAM, PSRAM, packet bytes, airtime, protocol version, and hardware pins.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope checks
+      options:
+        - label: I understand this project targets occasional still images, not live video.
+          required: true
+        - label: I understand this project uses raw LoRa, not LoRaWAN.
+          required: true
+        - label: I have not presented unverified estimates as measured performance.
+          required: true

@@ -1,0 +1,85 @@
+name: Hardware, camera, or radio problem
+description: Request help with boot, wiring, power, camera, SX127x, reception, or range
+title: "[Hardware]: "
+labels: [hardware]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read `docs/wiring.md` and `docs/troubleshooting.md` first. Attach a suitable antenna before
+        transmitting. The project cannot determine which radio settings are legal in your country.
+
+  - type: input
+    id: sender
+    attributes:
+      label: Sender board and camera
+      placeholder: AI Thinker ESP32-CAM, board revision/module markings
+    validations:
+      required: true
+
+  - type: input
+    id: receiver
+    attributes:
+      label: Receiver board
+      placeholder: Exact ESP32 board and revision
+    validations:
+      required: true
+
+  - type: input
+    id: radio
+    attributes:
+      label: Radio modules
+      placeholder: SX1276/SX1278 module name and stated frequency range
+    validations:
+      required: true
+
+  - type: textarea
+    id: wiring
+    attributes:
+      label: Complete wiring
+      description: List both endpoint pin mappings and how each board and radio is powered.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: Radio and image settings
+      description: Frequency, bandwidth, SF, CR, power, sync word, dimensions, quality, and byte budget.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: Symptoms and tests already tried
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sender and receiver serial logs
+      render: text
+
+  - type: input
+    id: environment
+    attributes:
+      label: Test environment
+      placeholder: Approximate distance, indoors/outdoors, line of sight, antenna types; omit exact location
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Safety checklist
+      options:
+        - label: Both radios had suitable antennas attached before transmission.
+          required: true
+        - label: The SX127x modules use 3.3 V logic and share ground with their ESP32.
+          required: true
+        - label: I verified the selected radio settings against my local rules.
+          required: true
+        - label: I removed passwords, private images, and exact location data.
+          required: true
